@@ -1,28 +1,30 @@
 import { openai } from "@ai-sdk/openai";
-import { streamText } from "ai";
+import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { neon } from '@neondatabase/serverless';
 
-const sql = neon(process.env.DATABASE_URL!);
-
 export async function POST(req: Request) {
-  const { messages } = await req.json();
+  const sql = neon(process.env.DATABASE_URL!);
+  const { messages }: { messages: UIMessage[] } = await req.json();
+  const lastMessage = messages[messages.length - 1];
+  const userMessage = lastMessage.parts
+    .map((part) => (part.type === "text" ? part.text : ""))
+    .join("");
 
-  const result = await streamText({
-    model: openai("gpt-4-turbo"),
-    system:
+  const result = streamText({
+    model: openai("gpt-5.6-sol"),
+    instructions:
       "You are a helpful assistant created by Neon.tech and Aceternity. Your job is to answer questions asked by the user in a polite and respectful manner. Always answer in markdown.",
-    messages,
-    onFinish: async (completion) => {
+    messages: await convertToModelMessages(messages),
+    onEnd: async ({ text }) => {
       try {
-        const lastMessage = messages[messages.length - 1];
         await sql`
           INSERT INTO chat_history (
             user_message,
             assistant_message,
             created_at
           ) VALUES (
-            ${lastMessage.content},
-            ${completion},
+            ${userMessage},
+            ${text},
             NOW()
           )
         `;
@@ -32,5 +34,5 @@ export async function POST(req: Request) {
     }
   });
 
-  return result.toDataStreamResponse();
+  return result.toUIMessageStreamResponse();
 }

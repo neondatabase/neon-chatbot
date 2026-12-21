@@ -19,7 +19,8 @@ import {
   animate,
 } from "framer-motion";
 
-import { useChat } from "ai/react";
+import { useChat } from "@ai-sdk/react";
+import type { UIMessage } from "ai";
 import Markdown from "react-markdown";
 import { cn } from "@/lib/utils";
 
@@ -35,18 +36,16 @@ export const Bubble = () => {
   const messageHistoryRef = useRef<HTMLDivElement>(null);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const {
-    messages,
-    input,
-    handleInputChange,
-    handleSubmit,
-    append,
-    isLoading,
-    stop,
-    setMessages,
-  } = useChat({
-    keepLastMessageOnError: true,
-  });
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, status, stop, setMessages } = useChat();
+  const isLoading = status === "submitted" || status === "streaming";
+
+  const handleSubmit = (event?: React.FormEvent) => {
+    event?.preventDefault();
+    if (!input.trim()) return;
+    sendMessage({ text: input });
+    setInput("");
+  };
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -78,12 +77,7 @@ export const Bubble = () => {
   ];
 
   const handleBlockClick = (content: string) => {
-    append({
-      role: "user",
-      content: content,
-    });
-
-    handleSubmit();
+    sendMessage({ text: content });
   };
 
   useEffect(() => {
@@ -287,10 +281,10 @@ export const Bubble = () => {
                   {messages.map((message) => (
                     <div key={message.id}>
                       {message.role === "user" ? (
-                        <UserMessage content={message.content} />
+                        <UserMessage content={messageText(message)} />
                       ) : (
                         <>
-                          <AIMessage content={message.content} />
+                          <AIMessage content={messageText(message)} />
                         </>
                       )}
                     </div>
@@ -340,7 +334,7 @@ export const Bubble = () => {
                   // onFocus={() => setInputFocus(true)}
                   // onBlur={() => setInputFocus(false)}
                   value={input}
-                  onChange={handleInputChange}
+                  onChange={(event) => setInput(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey) {
                       event.preventDefault();
@@ -419,3 +413,8 @@ export function useAnimatedText(text: string) {
 
   return text.split(delimiter).slice(0, cursor).join(delimiter);
 }
+
+const messageText = (message: UIMessage) =>
+  message.parts
+    .map((part) => (part.type === "text" ? part.text : ""))
+    .join("");

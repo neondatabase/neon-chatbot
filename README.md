@@ -11,11 +11,11 @@ A modern, interactive chatbot template built with Next.js, AI SDK, Aceternity UI
 - ✨ Beautiful UI components from Aceternity UI
 - 🎨 Fully customizable with Tailwind CSS
 - 📱 Responsive design for all devices
-- ⚡ Built on Next.js 14 with App Router
+- ⚡ Built on Next.js 16 with App Router
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 20.9+
 - A [Neon](https://neon.tech/) account to create a Postgres database
 - An [OpenAI](https://openai.com/) API key
 
@@ -66,7 +66,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Project Structure
 
-- `/app` - Next.js 14 app directory containing routes and layouts
+- `/app` - Next.js app directory containing routes and layouts
 - `/components` - Reusable UI components
 - `/lib` - Utility functions and shared code
 - `/public` - Static assets
