@@ -15,7 +15,7 @@ A modern, interactive chatbot template built with Next.js, AI SDK, Aceternity UI
 
 ## Prerequisites
 
-- Node.js 20.9+
+- Node.js 22+
 - A [Neon](https://neon.tech/) account to create a Postgres database
 - An [OpenAI](https://openai.com/) API key
 
@@ -76,7 +76,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 - [Next.js](https://nextjs.org/) - React framework
 - [Neon](https://neon.tech/) - Serverless Postgres database
-- [OpenAI](https://openai.com/) - GPT-4 language model
+- [OpenAI](https://openai.com/) - `gpt-5.6-sol` language model
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
 - [Framer Motion](https://www.framer.com/motion/) - Animation library
 - [Aceternity UI](https://ui.aceternity.com/) - UI components

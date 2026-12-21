@@ -205,7 +205,10 @@ export const Bubble = () => {
                   {messages.length > 0 && (
                     <motion.button
                       className="rounded-full bg-black text-white px-2 py-0.5 text-sm flex items-center justify-center gap-1 overflow-hidden"
-                      onClick={() => setMessages([])}
+                      onClick={async () => {
+                        await stop();
+                        setMessages([]);
+                      }}
                       whileHover="hover"
                       initial="initial"
                       animate="initial"
@@ -312,6 +315,7 @@ export const Bubble = () => {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
+                      type="button"
                       onClick={stop}
                       className="absolute top-1/2 right-8 group -translate-y-1/2 bg-red-500 h-8 w-8 rounded-full flex items-center justify-center"
                     >
