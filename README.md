@@ -25,7 +25,7 @@ A modern, interactive chatbot template built with Next.js, AI SDK, Aceternity UI
 
 ```bash
 git clone https://github.com/neondatabase/neon-chatbot.git
-cd neon-chatbot-template
+cd neon-chatbot
 ```
 
 2. Install dependencies:

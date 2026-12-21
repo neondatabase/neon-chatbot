@@ -42,7 +42,7 @@ export const Bubble = () => {
 
   const handleSubmit = (event?: React.FormEvent) => {
     event?.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || isLoading) return;
     sendMessage({ text: input });
     setInput("");
   };
