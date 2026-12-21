@@ -14,6 +14,7 @@ function textMessages(body: unknown): ChatMessage[] | null {
   const { messages } = body;
   if (!Array.isArray(messages)) return null;
   const chat: ChatMessage[] = [];
+  let last: ChatMessage | undefined;
   for (const message of messages) {
     if (typeof message !== "object" || message === null) return null;
     const { role, parts } = message;
@@ -25,9 +26,10 @@ function textMessages(body: unknown): ChatMessage[] | null {
         part?.type === "text" && typeof part.text === "string" ? part.text : ""
       )
       .join("");
-    if (content) chat.push({ role, content });
+    last = { role, content };
+    if (content) chat.push(last);
   }
-  return chat.at(-1)?.role === "user" ? chat : null;
+  return last?.role === "user" && last.content.trim() ? chat : null;
 }
 
 export async function POST(req: Request) {
